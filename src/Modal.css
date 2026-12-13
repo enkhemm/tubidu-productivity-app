@@ -19,9 +19,9 @@
     box-sizing: border-box;
 }
 
-#input-description {
+/* #input-description {
     height: 2000px;
-}
+} */
 
 select {
   font-size: 0.9rem;

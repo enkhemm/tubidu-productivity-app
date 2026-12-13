@@ -5,11 +5,18 @@ import './Modal.css'
 
 
 function Modal({ closeModal, addProject }) {
-    const inputObject = {} // explore formData, useRef hooks etc
-    const nRef = useRef(null)
 
-    function addInputs(form) {
-        inputObject = {title: form.title} 
+    function addInputs() {
+        const name = document.getElementById('input-project-name');
+        const desc = document.getElementById('input-description');
+        const hours = document.getElementById('input-target-hours');
+        const importance = document.getElementById('importance-choices');
+        console.log(hours)
+        return { title: name.value, 
+                description: desc.value,
+                priority: importance.value,
+                targetHours: hours.value,
+            }
     }
 
     return (
@@ -18,36 +25,32 @@ function Modal({ closeModal, addProject }) {
                 <button onClick={() => {closeModal(false)}}> X </button>
                 <div className= 'title'> 
                     <h3>Add Project</h3>
-
-                
-
                 </div>
 
                 <div className= 'body'> 
-                    <form onSubmit={addInputs} id='formData'>
 
+                    <label> Project Name:
+                        <input id='input-project-name' placeholder='Add project name' required></input>
+                    </label> 
+                    <br></br>
+                    <label> Add desciption:
+                        <input id = 'input-description' ></input> 
+                    </label><br/>
                     
-                        <label> Project Name:
-                            <input ref= {nRef} name = 'title' id='input-project-name' placeholder='Add project name' required></input>
-                        </label> 
-                        <br></br>
-                        <label> Add desciption:
-                            <input name='description'></input> 
-                        </label><br/>
-                        
-                        <label for='input-target-hours'>Target Hours: </label>
+                    <label>Target Hours: 
                         <input id='input-target-hours' type='number' max={150} min={0} defaultValue={5}></input> <br></br>
-
-                        <label for='importance-choices'>Importance: </label>
-                        <select id="importance-choices">
+                    </label>
+                    <label>Importance: 
+                        <select id="importance-choices" >
                             <option value="">--Choose an option</option>
                             <option value="Low">Low</option>
                             <option value="Medium">Medium</option>
                             <option value="High">High</option>
                             <option value="Critical">Critical</option>
                         </select>
+                    </label>
 
-                    </form>
+               
 
                 </div>
                 <div className= 'footer'> 
@@ -63,13 +66,13 @@ function Modal({ closeModal, addProject }) {
                         // const formData = new FormData(form)
                         // newProjectInput = {title: }
                         
+                        const inp = addInputs()
+                        console.log(inp)
 
                         addProject( (prev) => {
-                            return [...prev, {title: "Three", description: "long text", priority: "low", time: "2"}]
+                            return [...prev, inp]
                         })
-                        // newProjectInput = [{}]
-                        // console.log(name)
-
+                        closeModal(false)
                     }
                     } id="create-project-btn" >Create Project</button>
 
@@ -100,12 +103,8 @@ const ProjectCard = ( {title, description, priority, targetHours}) => {
                 {priority}
             </h3>
             <h3>
-                
                 {targetHours}
             </h3>
-
-
-            
         </div>
     )
 
