@@ -1,1 +1,22 @@
+.project-card {
+    width: 280px;
+    min-height: 220px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    background-color: white;
+    text-align: left;
+    box-sizing: border-box;
+    margin: 20px;
 
+    /* display: inline-box; */
+    /* flex-direction: row; */
+
+}
+
+#open-modal-btn {
+    float: right;
+    margin: 20px;
+
+    
+}
