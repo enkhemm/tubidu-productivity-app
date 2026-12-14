@@ -6,14 +6,22 @@ import './Modal.css'
 
 function Modal({ closeModal, addProject }) {
 
-
-    function addInputs() {
-        const name = document.getElementById('input-project-name');
+    function handleInput () {
+        const name = document.getElementById('input-project-name')
         const desc = document.getElementById('input-description');
         const hours = document.getElementById('input-target-hours');
         const importance = document.getElementById('importance-choices');
-        console.log(importance.value)
-        // Keys must match what is in projects.map keys in App component!
+        if (!name.value ) {
+            console.log('INvalid input')
+            alert('Enter New Project Name')
+            return null
+        } else if (!importance.value) {
+            console.log('INvalid input')
+            alert('Select New Project Importance')
+            return null
+        } else {
+            console.log('valid input')
+        }
         return { title: name.value, 
                 description: desc.value,
                 priority: importance.value,
@@ -56,27 +64,19 @@ function Modal({ closeModal, addProject }) {
 
                 </div>
                 <div className= 'footer'> 
-                    <button onClick={ () => { closeModal(false); const name = document.getElementById('input-project-name'); console.log(name.value)} }>Cancel</button>
-                    {/* <button onClick={ () =>
-                        // addProject(prev.concat( [{title: "Three", description: "long text", priority: "low", time: "2"}] ))
-                        // {addProject()}
-                        addProject( [...prev,{title: "Three", description: "long text", priority: "low", time: "2"}] )
+                    <button onClick={ () => { closeModal(false)  } }>Cancel</button>
 
-                    } id="create-project-btn" >Create Project</button> */}
 
-                    <button onClick={ () => {
-                            // const name = document.getElementById('input-project-name').value
-                            // const formData = new FormData(form)
-                            // newProjectInput = {title: }
-                            
-                            // const inp = addInputs()
-                            // console.log(inp) try.. catch ..
+                    <button onClick= { () => {
+                        let res = handleInput()
+                        if (res != null ) {
                             addProject( (prev) => {
-                                return [...prev, addInputs()]
+                                return [...prev, res]
                             })
-                            closeModal(false)
                         }
-                    } id="create-project-btn" >Create Project</button>
+                    } }
+
+                    id="create-project-btn" >Create Project</button>
 
                 </div>
             </div>
