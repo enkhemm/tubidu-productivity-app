@@ -6,12 +6,14 @@ import './Modal.css'
 
 function Modal({ closeModal, addProject }) {
 
+
     function addInputs() {
         const name = document.getElementById('input-project-name');
         const desc = document.getElementById('input-description');
         const hours = document.getElementById('input-target-hours');
         const importance = document.getElementById('importance-choices');
-        console.log(hours)
+        console.log(hours.value)
+        // Keys must match what is in projects.map keys in App component!
         return { title: name.value, 
                 description: desc.value,
                 priority: importance.value,
@@ -38,7 +40,7 @@ function Modal({ closeModal, addProject }) {
                     </label><br/>
                     
                     <label>Target Hours: 
-                        <input id='input-target-hours' type='number' max={150} min={0} defaultValue={5}></input> <br></br>
+                        <input id= 'input-target-hours' type='number' max={150} min={0} defaultValue={5}></input> <br></br>
                     </label>
                     <label>Importance: 
                         <select id="importance-choices" >
@@ -61,19 +63,19 @@ function Modal({ closeModal, addProject }) {
                         addProject( [...prev,{title: "Three", description: "long text", priority: "low", time: "2"}] )
 
                     } id="create-project-btn" >Create Project</button> */}
-                    <button onClick={ () => {
-                        // const name = document.getElementById('input-project-name').value
-                        // const formData = new FormData(form)
-                        // newProjectInput = {title: }
-                        
-                        const inp = addInputs()
-                        console.log(inp)
 
-                        addProject( (prev) => {
-                            return [...prev, inp]
-                        })
-                        closeModal(false)
-                    }
+                    <button onClick={ () => {
+                            // const name = document.getElementById('input-project-name').value
+                            // const formData = new FormData(form)
+                            // newProjectInput = {title: }
+                            
+                            // const inp = addInputs()
+                            // console.log(inp) try.. catch ..
+                            addProject( (prev) => {
+                                return [...prev, addInputs()]
+                            })
+                            closeModal(false)
+                        }
                     } id="create-project-btn" >Create Project</button>
 
                 </div>
@@ -146,7 +148,7 @@ function App() {
             
 
             { projects.map( (project) => 
-                <ProjectCard title={project.title} targetHours={project.time} description={project.description} priority={project.priority}/>
+                <ProjectCard title={project.title} targetHours={project.targetHours} description={project.description} priority={project.priority}/>
             ) }
             
 
