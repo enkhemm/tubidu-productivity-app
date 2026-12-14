@@ -12,7 +12,7 @@ function Modal({ closeModal, addProject }) {
         const desc = document.getElementById('input-description');
         const hours = document.getElementById('input-target-hours');
         const importance = document.getElementById('importance-choices');
-        console.log(hours.value)
+        console.log(importance.value)
         // Keys must match what is in projects.map keys in App component!
         return { title: name.value, 
                 description: desc.value,
