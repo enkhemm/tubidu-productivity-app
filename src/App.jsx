@@ -143,10 +143,8 @@ function AddProjectButton ( {addProjects } ) {
     )
 }
 
-function DisplayProjects() {
-    const [projects, setProjects] = useState([{title: "React", description: "Prep interview stuff and build projects to learn cool stuuf, tutorials", priority: "High", targetHours: '10'}]);
-   
-    
+function DisplayProjects({projects, setProjects}) {
+    // const [projects, setProjects] = useState([{title: "React", description: "Prep interview stuff and build projects to learn cool stuuf, tutorials", priority: "High", targetHours: '10'}]);
 
     return (
         <div>
@@ -160,7 +158,6 @@ function DisplayProjects() {
                 <ProjectCard title={project.title} targetHours={project.targetHours} description={project.description} priority={project.priority}/>
             ) }
             
-
         </div>
     )
 
@@ -169,6 +166,9 @@ function DisplayProjects() {
 
 
 function App() {
+    // {title: "React", description: "Prep interview stuff and build projects to learn cool stuuf, tutorials", priority: "High", targetHours: '10'}
+    const [projects, setProjects] = useState([]);
+
    
     return (
         <div>
@@ -178,7 +178,7 @@ function App() {
 
             <BrowserRouter>
             <Routes>
-                <Route path='/' element={<DisplayProjects/>}/>
+                <Route path='/' element={<DisplayProjects projects={projects} setProjects={setProjects} />}/>
                 <Route path='/Focus' element={<FocusPage/>}/>
             </Routes>
             </BrowserRouter>
