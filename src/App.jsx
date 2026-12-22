@@ -1,7 +1,10 @@
 import { useState, useRef } from 'react'
 import './App.css'
 import './Modal.css'
-// import Modal from './Modal.jsx'
+import FocusPage from './Focus'
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
+
 
 
 function Modal({ closeModal, addProject }) {
@@ -73,7 +76,9 @@ function Modal({ closeModal, addProject }) {
                             addProject( (prev) => {
                                 return [...prev, res]
                             })
+                            closeModal(false)
                         }
+                        
                     } }
 
                     id="create-project-btn" >Create Project</button>
@@ -92,9 +97,17 @@ function Modal({ closeModal, addProject }) {
 
 const ProjectCard = ( {title, description, priority, targetHours}) => {
 
+    // const navigate
+    const nav = useNavigate()
+    const navigate = () => {
+        nav('/Focus')
+    }
+
 
     return (
         <div className='project-card'>
+
+            <button id="FocusMode" onClick={navigate}> Focus </button>
             <h1>
                 {title}
             </h1>
@@ -130,12 +143,8 @@ function AddProjectButton ( {addProjects } ) {
     )
 }
 
-
-
-function App() {
-    // const test = [{title: "One", description: "long text", priority: "low", time: "2"}, 
-    //             {title: "Two", time: "5"}];
-    const [projects, setProjects] = useState([]);
+function DisplayProjects() {
+    const [projects, setProjects] = useState([{title: "React", description: "Prep interview stuff and build projects to learn cool stuuf, tutorials", priority: "High", targetHours: '10'}]);
    
     
 
@@ -151,6 +160,29 @@ function App() {
                 <ProjectCard title={project.title} targetHours={project.targetHours} description={project.description} priority={project.priority}/>
             ) }
             
+
+        </div>
+    )
+
+}
+
+
+
+function App() {
+   
+    return (
+        <div>
+            {/* <DisplayProjects>
+
+            </DisplayProjects> */}
+
+            <BrowserRouter>
+            <Routes>
+                <Route path='/' element={<DisplayProjects/>}/>
+                <Route path='/Focus' element={<FocusPage/>}/>
+            </Routes>
+            </BrowserRouter>
+        
 
         </div>
     )
